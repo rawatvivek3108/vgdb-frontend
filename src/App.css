@@ -1,0 +1,520 @@
+/* ===== Base Layout ===== */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1e293b, #0f172a);
+  color: #f1f5f9;
+  font-family: "Poppins", sans-serif;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.app h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {background-position: 0% 50%;}
+  100% {background-position: 100% 50%;}
+}
+
+/* ===== Section Headings ===== */
+h2 {
+  margin: 45px 0 15px;
+  font-size: 1.6rem;
+  color: #a5b4fc;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Input Section ===== */
+.input-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+input {
+  padding: 10px 14px;
+  width: 240px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  outline: none;
+  background-color: #1e293b;
+  color: #f1f5f9;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* ===== Buttons ===== */
+button,
+.clear-btn {
+  cursor: pointer;
+  position: relative;
+  padding: 10px 22px;
+  font-size: 16px;
+  color: rgb(193, 163, 98);
+  border: 2px solid rgb(193, 163, 98);
+  border-radius: 34px;
+  background-color: transparent;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+button::before,
+.clear-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 50px;
+  height: 50px;
+  border-radius: inherit;
+  scale: 0;
+  z-index: -1;
+  background-color: rgb(193, 163, 98);
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button:hover::before,
+.clear-btn:hover::before {
+  scale: 3;
+}
+
+button:hover,
+.clear-btn:hover {
+  color: #212121;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(193, 163, 98, 0.4);
+}
+
+button:active,
+.clear-btn:active {
+  transform: scale(1);
+}
+
+button:disabled,
+.clear-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ===== Game List Sections ===== */
+.section {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* a bit wider per card */
+  gap: 1rem;
+  margin-top: 1rem;
+  animation: fadeInUp 0.5s ease-in-out;
+  width: 100%; /* ensures consistent container width */
+  min-width: 0; /* allows items to shrink inside grid cells */
+}
+
+
+/* ===== Game Cards ===== */
+.game-card {
+  background: #1f2937;
+  border-radius: 12px;
+  padding: 14px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.game-card:hover {
+  background: #334155;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(56, 189, 284, 0.3);
+}
+
+.game-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===== User Added Game Items ===== */
+.game-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px 18px;
+  animation: fadeInUp 0.3s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background 0.3s ease;
+  width: 100%;
+  min-width: 0; 
+  box-sizing: border-box;
+  overflow: hidden;
+  gap: 12px;
+}
+
+
+
+.game-item:hover {
+  background: #334155;
+  transform: translateY(-3px);
+}
+
+.game-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px 18px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  overflow: hidden;
+  gap: 12px; /* helps maintain spacing */
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.user-card .game-name{
+  flex: 1 1 auto;
+  margin-right: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-card .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+
+
+/* ===== Delete Button ===== */
+.delete-btn {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.fade-out {
+  animation: fadeOutDown 0.3s ease-in-out forwards;
+}
+
+/*Favorite button*/
+.fav-btn {
+  background: transparent;
+  border: none;
+  color: #facc15;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: transform 0.2s ease;
+}
+
+.fav-btn:hover {
+  transform: scale(1.2);
+}
+
+/* ===== Text & Empty States ===== */
+.empty, .empty-text {
+  text-align: center;
+  margin-top: 20px;
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.count-text {
+  margin-bottom: 25px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+/* ===== Game Name (applies to text titles in user-added games) ===== */
+.game-name {
+  flex: 1 1 auto;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  white-space: nowrap; 
+  margin-right: 20px; 
+  min-width: 0;
+  color: #f1f5f9;
+}
+
+/*==== Modal Overlay ====*/
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+/* ==== Modal Content ====*/
+
+.modal-content {
+  background: #1e293b;
+  padding: 24px 28px;
+  border-radius: 14px;
+  max-width: 520px;
+  width: 90%;
+  color: #f1f5f9;
+  text-align: left;
+  position: relative;
+  animation: fadeInUp 0.3s ease-in-out;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.modal-content h2 {
+  margin-bottom: 14px;
+  color: #93c5fd;
+  text-align: center;
+}
+
+.modal-image {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.description {
+  margin-top: 10px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  color: #f1f5f9;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.2);
+}
+
+.loading,
+.error {
+  text-align: center;
+  font-size: 1rem;
+  color: #e2e8f0;
+  margin-top: 40px;
+}
+
+.loading-text {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.sort-filter-controls {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+  align-items: center;
+}
+
+.sort-filter-controls select, .sort-filter-controls button {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid#334155;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.sort-filter-controls button:hover, .sort-filter-controls select:hover {
+  background: #334155;
+}
+
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  color: #cbd5e1;
+}
+
+.spinner {
+  border: 4px solid #1e293b;
+  border-top: 4px solid #38bdf8;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}
+
+/* ==== Toast Notifications (react-hot-toast) ==== */
+[data-react-hot-toast] {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-radius: 10px !important;
+  padding: 10px 16px !important;
+  font-family: "Poppins", sans-serif !important;
+  font-size: 0.95rem !important;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3) !important;
+  border: 1px solid #334155 !important;
+  animation: toastSlideIn 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ===== Colored Glow Effects for Toasts ===== */
+
+/* Success toast: soft green glow */
+[data-react-hot-toast][data-type="success"] {
+  box-shadow:
+    0 0 12px rgba(34, 197, 94, 0.45),
+    0 0 20px rgba(16, 185, 129, 0.35) !important;
+  border: 1px solid rgba(34, 197, 94, 0.6) !important;
+  animation: toastSlideIn 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+  successPulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes successPulse {
+  from {box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);}
+  to {box-shadow: 0 0 14px rgba(34, 197, 94, 0.7);}
+}
+
+/* Error toast: red glow */
+[data-react-hot-toast][data-type="error"] {
+  box-shadow:
+    0 0 12px rgba(239, 68, 68, 0.45),
+    0 0 20px rgba(220, 38, 38, 0.3) !important;
+  border: 1px solid rgba(239, 68, 68, 0.6) !important;
+}
+
+/* Info / blank toast: blue glow */
+[data-react-hot-toast][data-type="blank"] {
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.45),
+    0 0 20px rgba(96, 165, 250, 0.3) !important;
+  border: 1px solid rgba(56, 189, 248, 0.6) !important;
+}
+
+
+/* ✅ Toast icons */
+[data-react-hot-toast] svg {
+  color: #facc15 !important;
+  margin-right: 6px;
+}
+
+/* ===== Toast Slide Animations ===== */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(40px, 30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(40px, 30px) scale(0.9);
+  }
+}
+
+[data-react-hot-toast][data-visible="false"] {
+  animation: toastSlideOut 0.25s ease-in-out forwards;
+}
+
